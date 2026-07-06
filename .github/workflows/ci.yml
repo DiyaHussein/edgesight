@@ -1,0 +1,54 @@
+name: EdgeSight CI
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+    branches: [master]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: |
+          pip install -r requirements.txt
+          pip install pytest
+
+      - name: Download model
+        run: |
+          mkdir -p models
+          # YOLOv8n ONNX from Ultralytics
+          python -c "
+          from ultralytics import YOLO
+          model = YOLO('yolov8n.pt')
+          model.export(format='onnx', imgsz=640, simplify=True)
+          import shutil
+          shutil.move('yolov8n.onnx', 'models/yolov8n.onnx')
+          "
+
+      - name: Run tests
+        run: python -m pytest tests/ -v
+
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install ruff
+        run: pip install ruff
+
+      - name: Lint
+        run: ruff check src/ tests/

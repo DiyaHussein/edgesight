@@ -1,0 +1,31 @@
+# Byte-compiled
+__pycache__/
+*.py[cod]
+*.so
+
+# Virtualenv
+venv/
+.venv/
+
+# Model files
+models/*.pt
+models/*.onnx
+!models/.gitkeep
+
+# Benchmark outputs
+benchmarks/results/
+!benchmarks/results/.gitkeep
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Docker
+.docker/
+
+# Logs
+*.log

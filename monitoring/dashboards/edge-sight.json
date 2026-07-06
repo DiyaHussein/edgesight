@@ -1,0 +1,66 @@
+{
+  "dashboard": {
+    "title": "EdgeSight — Inference Pipeline",
+    "uid": "edgesight",
+    "panels": [
+      {
+        "title": "Inference Latency (ms)",
+        "type": "graph",
+        "targets": [
+          {
+            "expr": "rate(edgesight_inference_latency_ms_sum[1m]) / rate(edgesight_inference_latency_ms_count[1m])",
+            "legendFormat": "avg latency"
+          }
+        ],
+        "gridPos": {"x": 0, "y": 0, "w": 12, "h": 8}
+      },
+      {
+        "title": "Frames Processed",
+        "type": "graph",
+        "targets": [
+          {
+            "expr": "rate(edgesight_frames_processed_total[1m])",
+            "legendFormat": "fps"
+          }
+        ],
+        "gridPos": {"x": 12, "y": 0, "w": 12, "h": 8}
+      },
+      {
+        "title": "Detections Rate",
+        "type": "graph",
+        "targets": [
+          {
+            "expr": "rate(edgesight_detections_total[1m])",
+            "legendFormat": "detections/sec"
+          }
+        ],
+        "gridPos": {"x": 0, "y": 8, "w": 12, "h": 8}
+      },
+      {
+        "title": "Detection Confidence",
+        "type": "graph",
+        "targets": [
+          {
+            "expr": "edgesight_detection_confidence",
+            "legendFormat": "confidence"
+          }
+        ],
+        "gridPos": {"x": 12, "y": 8, "w": 12, "h": 8}
+      },
+      {
+        "title": "Uptime",
+        "type": "stat",
+        "targets": [
+          {
+            "expr": "edgesight_uptime_seconds",
+            "legendFormat": "uptime"
+          }
+        ],
+        "gridPos": {"x": 0, "y": 16, "w": 6, "h": 4}
+      }
+    ],
+    "schemaVersion": 27,
+    "time": {"from": "now-15m", "to": "now"},
+    "refresh": "5s"
+  }
+}
